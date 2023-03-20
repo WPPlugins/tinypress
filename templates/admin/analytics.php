@@ -14,8 +14,10 @@ $reports = $wpdb->get_results( $wpdb->prepare( "SELECT UNIX_TIMESTAMP(datetime) 
 $count = 1;
 $data  = array();
 
+//echo "<pre>"; print_r( $reports ); echo "</pre>";
 
 foreach ( $reports as $report ) {
+
 
 	$data[] = array( (int) $report['TimeStamp'] * 1000, 1 );
 	$count ++;
@@ -23,20 +25,17 @@ foreach ( $reports as $report ) {
 
 ?>
 <div class="tinypress-meta-analytics">
-
-    <p style="padding:30px">This is coming soon</p>
-
-<!--    <div id="chart">-->
-<!--        <div class="toolbar">-->
-<!--            <div class="filter-buttons">-->
-<!--                <span class="btn date-filter today active">Today</span>-->
-<!--                <span class="btn date-filter last_7_days">Last 7 Days</span>-->
-<!--                <span class="btn date-filter last_1_month">Last 1 Month</span>-->
-<!--                <span class="btn date-filter last_1_year">Last 1 Year</span>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--        <div id="chart-timeline"></div>-->
-<!--    </div>-->
+    <div id="chart">
+        <div class="toolbar">
+            <div class="filter-buttons">
+                <span class="btn date-filter today active">Today</span>
+                <span class="btn date-filter last_7_days">Last 7 Days</span>
+                <span class="btn date-filter last_1_month">Last 1 Month</span>
+                <span class="btn date-filter last_1_year">Last 1 Year</span>
+            </div>
+        </div>
+        <div id="chart-timeline"></div>
+    </div>
 </div>
 
 
