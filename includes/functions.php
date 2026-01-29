@@ -117,7 +117,7 @@ if ( ! function_exists( 'tinypress_get_tiny_slug_copier' ) ) {
 
 		echo '<div class="tiny-slug-wrap ' . esc_attr( $wrapper_class ) . '">';
 
-		echo '<div class="tiny-slug-preview hint--top" aria-label="' . tinypress()::$text_hint . '" data-text-copied="' . tinypress()::$text_copied . '">';
+		echo '<div class="tiny-slug-preview hint--top" aria-label="' . tinypress()::get_text_hint() . '" data-text-copied="' . tinypress()::get_text_copied() . '">';
 
 		if ( $preview ) {
 			echo '<span class="preview"> ' . esc_html__( $preview_text ) . ' </span>';
@@ -238,7 +238,14 @@ if ( ! function_exists( 'tinypress_get_tinyurl' ) ) {
 		}
 
 		// added the tiny slug
-		$tinyurl_parts[] = Utils::get_meta( 'tiny_slug', $tinypress_link_id );
+		$tiny_slug = Utils::get_meta( 'tiny_slug', $tinypress_link_id );
+		
+		if ( empty( $tiny_slug ) ) {
+			$tiny_slug = tinypress_create_url_slug();
+			update_post_meta( $tinypress_link_id, 'tiny_slug', $tiny_slug );
+		}
+		
+		$tinyurl_parts[] = $tiny_slug;
 
 		return apply_filters( 'TINYPRESS/Filters/get_tinyurl', implode( '/', $tinyurl_parts ), $tinypress_link_id, $tinyurl_parts );
 	}

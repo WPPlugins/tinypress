@@ -3,19 +3,19 @@ Contributors: stevejburge, publishpress, deji98
 Author: PublishPress
 Author URI: https://publishpress.com
 Tags: affiliate links, link shortener, short links, redirects, link tracking
-Requires at least: 4.6
-Tested up to: 6.9
-Stable tag: 1.2.5
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+	Requires at least: 4.6
+	Tested up to: 6.9
+	Stable tag: 1.2.6
+	License: GPLv2 or later
+	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-The complete solution to create, shorten, track and manage any URL without paying other platforms. Get reports and run successful marketing campaigns.
+    Complete solution to create, shorten, track and manage any URL without paying other platforms. Get reports and run successful marketing campaigns.
 
 == Description ==
 
 Transform long, messy URLs into clean, branded links while gaining powerful click analytics—all directly from your WordPress dashboard. tinyPress combines robust link management with intuitive tools for bloggers, marketers, and affiliate managers.
 
-#### *Key Features Included*
+#### *Key Features Included Free*
 ✅ Clean and easy user interface (Free)
 ✅ Supports 301, 302, and 307 redirects (Free)
 ✅ One-Click Link Sharing (Free)
@@ -29,8 +29,6 @@ Transform long, messy URLs into clean, branded links while gaining powerful clic
 ✅ Control User Roles & Permissions (Free)
 ✅ Keyboard Shortcut (Free)
 
-https://www.youtube.com/watch?v=71B3GkqiT6E
-
 #### *Upcoming Features*
  👉 Auto-link keywords
  👉 Broken link scanner
@@ -39,6 +37,7 @@ https://www.youtube.com/watch?v=71B3GkqiT6E
  👉 A/B testing paths
  👉 Bulk short links imports/exports
  👉 Google Analytics integration.
+ 👉 MonsterInsights integration.
 
 == Installation ==
 
@@ -69,6 +68,16 @@ Yes! tinyPress is ready for translation. You can translate easily as you do for 
 
 
 == Changelog ==
+
+= 1.2.6 - 27 January 2026 =
+- FIX: Function _load_textdomain_just_in_time error, #10
+- FIX: PHP 8.2+ dynamic property deprecation warnings in WPDK framework, #11
+- REMOVED: Remove the Browser extension feature, #15
+- REMOVED: Remove the Upcoming column, #16
+- REMOVED: Remove brand logo, #14
+- UPDATE: Update the Help and Supports feature, #13
+- UPDATE: Use PublishPress colors and design, #20
+- UPDATE: tinypress-1.2.5-Translation Updates ES-FR-IT, #30
 
 = 1.2.5 - 14 March 2025 =
 - FIX: Readme updated with more content.

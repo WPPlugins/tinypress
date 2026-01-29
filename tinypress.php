@@ -1,22 +1,25 @@
 <?php
-/*
-	Plugin Name: tinyPress - Shorten and Track URLs
-	Plugin URI: https://pluginbazar.com/plugins/tinypress-shorten-and-track-your-urls/
-	Description: No more long URL, Shorten and track it with tinyPress.
-	Version: 1.2.5
-	Text Domain: tinypress
-	Author: Pluginbazar
-	Author URI: https://pluginbazar.com/
-	License: GPLv2 or later
-	License URI: http://www.gnu.org/licenses/gpl-2.0.html
-*/
+/**
+ * Plugin Name: PublishPress Shortlinks
+ * Plugin URI:  https://publishpress.com/shortlinks/
+ * Description: Create custom links for your posts. These links are brandable, trackable, and can have custom view permissions.
+ * Version: 1.2.6
+ * Text Domain: tinypress
+ * Author: PublishPress
+ * Author URI: https://publishpress.com/
+ * License: GPLv2 or later
+ * License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ */
 
 global $wpdb;
 defined( 'ABSPATH' ) || exit;
 
+if (!defined('TINYPRESS_PLUGIN_VERSION')) {
+define('TINYPRESS_PLUGIN_VERSION', '1.2.6');
+}
+
 defined( 'TINYPRESS_PLUGIN_URL' ) || define( 'TINYPRESS_PLUGIN_URL', WP_PLUGIN_URL . '/' . plugin_basename( dirname( __FILE__ ) ) . '/' );
 defined( 'TINYPRESS_PLUGIN_DIR' ) || define( 'TINYPRESS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-defined( 'TINYPRESS_PLUGIN_VERSION' ) || define( 'TINYPRESS_PLUGIN_VERSION', '1.2.5' );
 defined( 'TINYPRESS_PLUGIN_FILE' ) || define( 'TINYPRESS_PLUGIN_FILE', plugin_basename( __FILE__ ) );
 defined( 'TINYPRESS_TABLE_REPORTS' ) || define( 'TINYPRESS_TABLE_REPORTS', sprintf( '%stinypress_reports', $wpdb->prefix ) );
 defined( 'TINYPRESS_SERVER' ) || define( 'TINYPRESS_SERVER', esc_url_raw( 'https://endearing-lobster-8e2abe.instawp.xyz/' ) );
@@ -47,8 +50,8 @@ if ( ! class_exists( 'TINYPRESS_Main' ) ) {
 			$this->define_scripts();
 			$this->define_classes_functions();
 
-			add_action( 'init', array( $this, 'create_data_table' ) );
-			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
+			add_action( 'init', array( $this, 'create_data_table' ), 5 );
+			add_action( 'init', array( $this, 'load_text_domain' ), 0 );
 
 			register_activation_hook( __FILE__, array( $this, 'flush_rewrite_rules' ) );
 		}
@@ -109,6 +112,16 @@ if ( ! class_exists( 'TINYPRESS_Main' ) ) {
 			require_once TINYPRESS_PLUGIN_DIR . 'includes/classes/class-columns-link.php';
 			require_once TINYPRESS_PLUGIN_DIR . 'includes/classes/class-settings.php';
 			require_once TINYPRESS_PLUGIN_DIR . 'includes/classes/class-redirection.php';
+
+			new TINYPRESS_Hooks();
+			new TINYPRESS_Column_link();
+			new TINYPRESS_Settings();
+			new TINYPRESS_Redirection();
+			
+			// Initialize metaboxes after translations are loaded
+			add_action( 'init', function() {
+				new TINYPRESS_Meta_boxes();
+			}, 1 );
 		}
 
 
