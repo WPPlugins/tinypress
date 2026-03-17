@@ -3,7 +3,7 @@
         'name' => 'publishpress/publishpress-shortlinks',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '5c6cce242feb70f47129efa47b2cd3062f9a42cf',
+        'reference' => 'a98b10848fd46510437f0b2de0e7e9399e58407b',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'publishpress/publishpress-shortlinks' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '5c6cce242feb70f47129efa47b2cd3062f9a42cf',
+            'reference' => 'a98b10848fd46510437f0b2de0e7e9399e58407b',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
