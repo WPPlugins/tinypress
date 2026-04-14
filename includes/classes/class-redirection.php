@@ -22,6 +22,13 @@ if (! class_exists('TINYPRESS_Redirection')) {
         protected static $_instance = null;
 
         /**
+         * Flag to prevent redirection_controller from running twice
+         *
+         * @var bool
+         */
+        private $redirection_done = false;
+
+        /**
          * TINYPRESS_Redirection constructor.
          */
         public function __construct()
@@ -30,7 +37,9 @@ if (! class_exists('TINYPRESS_Redirection')) {
             add_filter('pre_handle_404', array( $this, 'prevent_shortlink_404' ), 10, 2);
 
             // RankMath compatibility
+            add_filter('rank_math/redirection/pre_search', array( $this, 'rankmath_pre_search_bypass' ), 10, 3);
             add_filter('rank_math/redirection/fallback_exclude_locations', array( $this, 'rankmath_exclude_shortlinks' ), 10, 1);
+            add_action('wp', array( $this, 'redirection_controller' ), 5);
             // Yoast SEO compatibility
             add_filter('wpseo_redirect_bypass_redirect', array( $this, 'yoast_bypass_shortlink_redirect' ), 10, 1);
             // Redirection plugin compatibility
@@ -296,18 +305,86 @@ if (! class_exists('TINYPRESS_Redirection')) {
                 $revision_post = get_post($revision_post_id);
 
                 if ($revision_post) {
+                    $this->debug_log('REVISION DETECTED', array(
+                        'revision_post_id' => $revision_post_id,
+                        'revision_post_type' => $revision_post->post_type,
+                        'is_logged_in' => is_user_logged_in(),
+                        'stored_target_url' => $target_url,
+                    ));
+
                     if (is_user_logged_in()) {
                         $preview_url = rvy_preview_url($revision_post_id);
+                        $this->debug_log('LOGGED-IN USER: rvy_preview_url result', array(
+                            'preview_url' => $preview_url,
+                            'is_empty' => empty($preview_url),
+                        ));
+
                         if (! empty($preview_url)) {
                             $target_url = $preview_url;
                             $is_revision_redirect = true;
+                        } else {
+                            // Fallback for non-public post types
+                            $preview_url = $this->build_revision_preview_url($revision_post_id);
+                            $this->debug_log('LOGGED-IN USER: manual preview URL fallback', array(
+                                'preview_url' => $preview_url,
+                                'is_empty' => empty($preview_url),
+                            ));
+
+                            if (! empty($preview_url)) {
+                                $target_url = $preview_url;
+                                $is_revision_redirect = true;
+                            }
                         }
                     } else {
                         $visitor_access = Utils::get_option('tinypress_revision_visitor_access', '1');
+                        $this->debug_log('VISITOR: visitor_access setting', array(
+                            'visitor_access' => $visitor_access,
+                        ));
 
                         if ('1' == $visitor_access) {
-                            $this->display_non_published_post($revision_post_id);
-                            die();
+                            $this->debug_log('VISITOR: attempting rvy_preview_url', array(
+                                'revision_post_id' => $revision_post_id,
+                            ));
+
+                            $preview_url = rvy_preview_url($revision_post_id);
+                            $this->debug_log('VISITOR: rvy_preview_url result', array(
+                                'preview_url' => $preview_url,
+                                'is_empty' => empty($preview_url),
+                            ));
+
+                            if (! empty($preview_url)) {
+                                $target_url = add_query_arg('tinypress_visitor', '1', $preview_url);
+                                $is_revision_redirect = true;
+                                
+                                $this->debug_log('VISITOR: using rvy_preview_url', array(
+                                    'target_url' => $target_url,
+                                ));
+                            } else {
+                                $this->debug_log('VISITOR: rvy_preview_url empty, trying manual builder', array());
+
+                                $preview_url = $this->build_revision_preview_url($revision_post_id);
+                                $this->debug_log('VISITOR: manual preview URL result', array(
+                                    'preview_url' => $preview_url,
+                                    'is_empty' => empty($preview_url),
+                                ));
+
+                                if (! empty($preview_url)) {
+                                    $target_url = add_query_arg('tinypress_visitor', '1', $preview_url);
+                                    $is_revision_redirect = true;
+                                    
+                                    $this->debug_log('VISITOR: using manual preview URL', array(
+                                        'target_url' => $target_url,
+                                    ));
+                                } else {
+                                    $this->debug_log('VISITOR: both rvy_preview_url and manual builder failed', array(
+                                        'stored_target_url' => $target_url,
+                                    ));
+                                }
+                            }
+                            if (! empty($preview_url)) {
+                                $target_url = add_query_arg('tinypress_visitor', '1', $preview_url);
+                                $is_revision_redirect = true;
+                            }
                         } else {
                             global $wp_query;
                             $wp_query->set_404();
@@ -592,6 +669,8 @@ if (! class_exists('TINYPRESS_Redirection')) {
                 }
             }
 
+            $location_info['user_agent'] = function_exists('wp_get_user_agent') ? sanitize_text_field(wp_get_user_agent()) : '';
+
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table insert for tracking; no caching needed for write operations
             $wpdb->insert(
                 TINYPRESS_TABLE_REPORTS,
@@ -772,6 +851,14 @@ if (! class_exists('TINYPRESS_Redirection')) {
          */
         public function redirection_controller()
         {
+            // Guard: only run once
+            if ($this->redirection_done) {
+                return;
+            }
+
+            if (is_admin()) {
+                return;
+            }
 
             $link_prefix      = Utils::get_option('tinypress_link_prefix');
             $link_prefix_slug = Utils::get_option('tinypress_link_prefix_slug', 'go');
@@ -785,17 +872,17 @@ if (! class_exists('TINYPRESS_Redirection')) {
                 }
                 
                 global $post;
-                if (!$post) {
-                    return;
+                if ($post) {
+                    $resolved_post_type = get_post_type($post->ID);
+                    if (
+                        'tinypress_link' !== $resolved_post_type && 
+                        (!function_exists('rvy_in_revision_workflow') || !rvy_in_revision_workflow($post->ID))
+                    ) {
+                        return;
+                    }
                 }
-                
-                $resolved_post_type = get_post_type($post->ID);
-                if (
-                    'tinypress_link' !== $resolved_post_type
-                    && (!function_exists('rvy_in_revision_workflow') || !rvy_in_revision_workflow($post->ID))
-                ) {
-                    return;
-                }
+                // If $post is null, continue — this is likely a shortlink where
+                // prevent_shortlink_404 cleared the 404 but WP has no real post object.
             }
 
             $tiny_slug_2 = ( '1' == $link_prefix ) ? str_replace($link_prefix_slug . '/', '', $tiny_slug_1) : $tiny_slug_1;
@@ -809,14 +896,17 @@ if (! class_exists('TINYPRESS_Redirection')) {
                 
                 if ('1' == $link_prefix) {
                     $is_shortlink_request = ( strpos($tiny_slug_1, $link_prefix_slug) !== false );
+                    $is_definite_shortlink = $is_shortlink_request;
                 } else {
                     $resolved_post_type = get_post_type($link_id);
                     if ('tinypress_link' === $resolved_post_type) {
                         $is_shortlink_request = true;
+                        $is_definite_shortlink = true;
                     } elseif (function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($link_id)) {
                         $is_shortlink_request = true;
+                        $is_definite_shortlink = true;
                     } else {
-                        $is_shortlink_request = is_404();
+                        $is_shortlink_request = is_404() || $this->is_shortlink_request();
                     }
                 }
                 
@@ -825,6 +915,7 @@ if (! class_exists('TINYPRESS_Redirection')) {
                         wp_die(esc_html__('This link is not containing the right prefix slug.', 'tinypress'));
                     }
 
+                    $this->redirection_done = true;
                     $this->check_protection($link_id);
                 }
             }
@@ -961,6 +1052,31 @@ if (! class_exists('TINYPRESS_Redirection')) {
         }
 
         /**
+         * RankMath compatibility: Prevent RankMath's Redirector from matching
+         * shortlink URLs in its redirection database.
+         *
+         * Hooked to 'rank_math/redirection/pre_search'. If the current URI is
+         * a valid shortlink, we return false to signal "no match". RankMath's
+         * pre_filter() treats non-null non-array returns as "no match found",
+         * but from_cache/everything may still match. The primary defense is
+         * running redirection_controller on 'wp' priority 5 (before RankMath's
+         * priority 11), so our wp_redirect+exit fires first.
+         *
+         * @param mixed  $pre      Default null.
+         * @param string $uri      The request URI.
+         * @param string $full_uri The full request URI with query string.
+         * @return mixed
+         */
+        public function rankmath_pre_search_bypass($pre, $uri, $full_uri)
+        {
+            if ($this->is_shortlink_request()) {
+                return false;
+            }
+
+            return $pre;
+        }
+
+        /**
          * RankMath compatibility: Add current shortlink to RankMath's fallback exclusion list.
          * This prevents RankMath from redirecting valid shortlinks to homepage.
          *
@@ -980,8 +1096,6 @@ if (! class_exists('TINYPRESS_Redirection')) {
 
         /**
          * General protection: Prevent WordPress from setting 404 status for valid shortlinks.
-         * This filter runs during wp() before template_redirect, so ALL redirect plugins
-         * (RankMath, Yoast, Redirection, AIOSEO, SEOPress, etc.) will see a non-404 state.
          *
          * @param bool     $preempt  Whether to short-circuit default 404 handling.
          * @param WP_Query $wp_query The WP_Query object.
@@ -989,8 +1103,8 @@ if (! class_exists('TINYPRESS_Redirection')) {
          */
         public function prevent_shortlink_404($preempt, $wp_query)
         {
-            if ($this->is_dedicated_shortlink_request()) {
-                // Tell WordPress this is NOT a 404 — we will handle it in template_redirect
+            if ($this->is_shortlink_request()) {
+                // Tell WordPress this is NOT a 404 — we will handle it via redirection_controller
                 $wp_query->is_404 = false;
                 status_header(200);
                 return true;

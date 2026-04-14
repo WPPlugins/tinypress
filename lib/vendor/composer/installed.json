@@ -110,6 +110,6 @@
             "install-path": "../publishpress/wordpress-reviews"
         }
     ],
-    "dev": true,
+    "dev": false,
     "dev-package-names": []
 }
