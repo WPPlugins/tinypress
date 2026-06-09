@@ -3,7 +3,7 @@
 	Tags: link shortener, shortlinks, redirects, link tracking, custom URLs
 	Requires at least: 4.6
 	Tested up to: 7.0
-	Stable tag: 1.6.0
+	Stable tag: 1.7.0
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,10 +11,10 @@
 
 == Description ==
 
-PublishPress Shortlinks is the best link manager available for WordPress. With PublishPress Shortlinks, you can take any link and perform useful actions like these:
+PublishPress Shortlinks is the best link manager available for WordPress. With PublishPress Shortlinks, you can take any link on your website and perform useful actions like these:
 
 - Track who clicks on your links with detailed analytics.
-- Safely share posts in any status, even unpublished posts in Draft or Pending Review.
+- Safely hare posts in any status, even unpublished posts in Draft or Pending Review.
 - Make your URLs short and memorable.
 - Control who can visit your links with passwords, expiry dates, and access control.
 - Generate QR codes to easily share your links.
@@ -22,7 +22,7 @@ PublishPress Shortlinks is the best link manager available for WordPress. With P
 ## PublishPress Shortlinks Pro ##
 
 > <strong>Upgrade to Shortlinks Pro</strong><br />
-> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Shortlinks allows you to control access to editing shortlinks and viewing the click analytics. You can also show a custom message when someone is blocked from accessing a link. And you can import and export links. <a href="https://publishpress.com/shortlinks" title="Shortlinks Pro">Click here to purchase the best WordPress link manager now!</a>
+> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Revisions allows you to control access to editing shortlinks and viewing the click analytics. You can also show a custom message when someone is blocked from accessing a link. And you can import and export links. <a href="https://publishpress.com/shortlinks" title="Shorelines Pro">Click here to purchase the best WordPress link manager now!</a>
 
 
 ## Key Link Management Features in PublishPress Shortlinks ##
