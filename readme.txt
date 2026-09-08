@@ -1,20 +1,21 @@
-=== PublishPress Shortlinks - The Link Manager for WordPress  ===
-	Contributors: stevejburge, publishpress, deji98
-	Tags: link shortener, shortlinks, redirects, link tracking, custom URLs
-	Requires at least: 4.6
-	Tested up to: 7.1
-	Stable tag: 1.9.0
-	License: GPLv2 or later
-	License URI: http://www.gnu.org/licenses/gpl-2.0.html
+=== PublishPress Shortlinks - The Link Manager for WordPress ===
+Contributors: stevejburge, publishpress, deji98
+Tags: link shortener, shortlinks, redirects, link tracking, custom URLs
+Requires at least: 5.5
+Requires PHP: 7.2.5
+Tested up to: 7.1
+Stable tag: 1.10.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-    The best link manager for WordPress. Your links are brandable, trackable, and can have custom view permissions.
+The best link manager for WordPress. Your links are brandable, trackable, and can have custom view permissions.
 
 == Description ==
 
 PublishPress Shortlinks is the best link manager available for WordPress. With PublishPress Shortlinks, you can take any link on your website and perform useful actions like these:
 
 - Track who clicks on your links with detailed analytics.
-- Safely hare posts in any status, even unpublished posts in Draft or Pending Review.
+- Safely share posts in any status, even unpublished posts in Draft or Pending Review.
 - Make your URLs short and memorable.
 - Control who can visit your links with passwords, expiry dates, and access control.
 - Generate QR codes to easily share your links.
@@ -22,7 +23,7 @@ PublishPress Shortlinks is the best link manager available for WordPress. With P
 ## PublishPress Shortlinks Pro ##
 
 > <strong>Upgrade to Shortlinks Pro</strong><br />
-> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Revisions allows you to control access to editing shortlinks and viewing the click analytics. You can also show a custom message when someone is blocked from accessing a link. And you can import and export links. <a href="https://publishpress.com/shortlinks" title="Shorelines Pro">Click here to purchase the best WordPress link manager now!</a>
+> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Shortlinks allows you to control access to editing shortlinks and viewing the click analytics. You can also show a custom message when someone is blocked from accessing a link. And you can import and export links. <a href="https://publishpress.com/shortlinks" title="Shortlinks Pro">Click here to purchase the best WordPress link manager now!</a>
 
 
 ## Key Link Management Features in PublishPress Shortlinks ##
@@ -35,7 +36,7 @@ PublishPress Shortlinks is the best link manager available for WordPress. With P
 ✅ Choose from 301, 302, and 307 redirects
 ✅ Track who is clicking your shortlinks with analytics
 ✅ Generate a QR code for each shortlink to allow easy sharing
-✅ Automatically add link to keywords
+✅ Automatically add links to keywords
 ✅ Cloak your affiliate links
 
 ## Automatically create shortlinks for your posts
@@ -94,7 +95,33 @@ You can automatically add links to keywords in your post. For example, every tim
 
 ## Cloak affiliate links
 
-PublishPress Shortlinks is ideal for websites that have affiliate links in posts. You can manage, clean up, brand, and track your links. It's a great tool for cloaking affiliate links. PublishPress Shortlinks is a great tool for marketers plugin for people who want to clean up their affiliate links.
+PublishPress Shortlinks is ideal for websites that have affiliate links in posts. You can manage, clean up, brand, and track your links. It's a great tool for cloaking affiliate links, and for marketers who want to clean up and brand the links they share.
+
+## Find and fix your broken links
+
+PublishPress Shortlinks scans your links and reports the ones that no longer work. The Link Health screen lists every broken destination it finds, with a search box for working through a long list.
+
+The scan can run on a schedule rather than only when you ask for it, and it can email you a digest of what it found, so a link that dies quietly on an old post does not stay dead for months.
+
+## Reports on how your links are performing
+
+The Reports screen turns your click data into a summary you can read at a glance, alongside the per-link Analytics screen.
+
+## Choose which post types get shortlinks
+
+By default every post and page can have a shortlink. The post type selector lets you narrow that to the content where links matter, so a site with a dozen custom post types is not generating links nobody will use.
+
+## Moving from another shortlink plugin
+
+PublishPress Shortlinks detects other link plugins on your site and offers to bring your existing links across, so switching does not mean rebuilding your links by hand or breaking the ones already shared.
+
+## See where your clicks come from
+
+As well as recording each click, the analytics track referrer domains, so you can tell a link shared on a newsletter apart from the same link shared on social media.
+
+## Add a shortlink while you write
+
+There is a link tool in the block editor, so a shortlink can be created and inserted without leaving the post you are writing. There is also a keyboard shortcut, below.
 
 ## Create Shortlinks via Keyboard Shortcuts
 
@@ -125,6 +152,46 @@ Bug reports for PublishPress Shortlinks are welcomed in our [repository on GitHu
 
 
 == Frequently Asked Questions ==
+= What does a shortlink look like? =
+
+By default it uses your own domain with a "go" folder, so it looks like `https://example.com/go/8vi3n`, where the last part is a unique five-character code. You can change the folder in the settings, and you can replace the code with anything you like, so the same link can read `https://example.com/go/shortlinks`.
+
+= Do I need an external service like Bitly? =
+
+No, and that is the point. Every link uses your own domain name, the click data stays on your own site, and there is no account to keep paying for.
+
+= How do I add a shortlink to a post? =
+
+Shortlinks are generated automatically for your posts and pages, and you will find them on the Posts screen and in the post editor. You can also create one from the link tool in the block editor, or with `Ctrl/Cmd + /` anywhere in the admin.
+
+= Can I share a post before it is published? =
+
+Yes. A shortlink works for a post in any status, including Draft and Pending Review, so a reviewer without a login can read it. Combine it with a password or an expiry date if the draft is sensitive.
+
+= How do I find broken links on my site? =
+
+The Link Health screen scans your links and lists the ones whose destination no longer works. You can run the scan on a schedule and have the results emailed to you as a digest, rather than checking by hand.
+
+= Can I protect a link with a password, or make it expire? =
+
+Both. Edit a shortlink and open the "Security" tab. You can set a password, an expiry date, or both. After the expiry date a visitor sees a message rather than the content.
+
+= Which redirect should I choose: 301, 302 or 307? =
+
+301 is permanent and tells search engines the destination will not change, so use it when you are confident. 302 and 307 are temporary and leave the original URL indexed, which is what you want for a campaign link or anything you may repoint later.
+
+= Can I move my links over from another shortlink plugin? =
+
+Yes. PublishPress Shortlinks detects other link plugins on your site and offers to bring your existing links across, so the links you have already shared keep working.
+
+= Does it work with pages and custom post types? =
+
+Yes. The post type selector controls which types get shortlinks, so you can turn it on for the content that needs it and leave the rest alone.
+
+= What is in the Pro version? =
+
+Control over who can create and edit shortlinks, and who can reach the analytics and settings screens. Pro also lets you customize the message shown when a link has expired. [See the full comparison](https://publishpress.com/knowledge-base/shortlinks-free-pro/).
+
 = PublishPress Shortlinks is helpful to whom? =
 PublishPress Shortlinks is particularly helpful to affiliate marketers & website owners. It helps them to manage, clean up, brand, and track their links. In addition to affiliate marketing, PublishPress Shortlinks is also helpful to SEO marketers, bloggers, merchants, social media marketers, and anyone else who wants to easily take control of their link strategy.
 
@@ -152,61 +219,6 @@ It's similar to affiliate link plugins such as PrettyLinks and Thirsty Affiliate
 6. The All Logs screen will keep details of everyone accessing your links
 7. Select which post statuses are accessible when visiting a PublishPress shortlink
 
-== Changelog ==
+== Changelog == 
 
-= [1.9.0] - 04 August, 2026 =
-
-* Fixed: License tab does not reflect proper license status on save, #354
-* Fixed: Metabox design issue in WordPress 7.1, #363
-* Fixed: This plugin can be deleted, #366
-* Update: Consistency between Analytics and Reports screens, #355
-* Update: Scheduled Link Health and email digest, #357
-* Update: Dynamic redirect engine, #358
-* Update: Improve Shortlinks Expiration, #360
-
-= [1.8.0] - 14 July, 2026 =
-
-* Update: Suggest Label and description from target url while adding shortlinks, #345
-* Update: Need a post type selector, #343
-* Update: Redesign settings UI, #344
-* Added: Search box on the Link Health screen, #337
-* Fixed: Prevent auto-drafts from creating shortlink entries, #335
-* Fixed: Clarify tooltip message: Redirect loop, #338
-* Fixed: Edit Shortlinks design issue with some admin themes, #336
-* Feature: Reports feature, #321
-* Feature: Detect other plugins and offer a migration, #317
-
-
-= [1.7.0] - 09 June, 2026 =
-
-* Feature: Add a broken link scanner, #247
-* Update: Expand the import / export options, #246
-* Update: Move Import / Export to the Free version, #245
-* Update: Allow alt text for autolink keywords, #244
-* Update: Expand Auto-link settings, #241
-* Update: Update descriptions for security settings, #242
-* Update: Improve the import feature, #240
-* Update: Add an easy link tool to Gutenberg. #186
-* Update: Change shortlink page tabs to vertical layout, #72
-* Update: Add a frontend message for unpublished posts, #67
-* Update: Provide global settings for security and redirection settings, #63
-* Fixed: Expiration Pro features not working, #243
-* Fixed: Remove double descriptions for settings, #265
-
-= [1.6.0] - 29 April, 2026 =
-
-* Fixed: Mismatching in Weblate, #206
-* Fixed: Draft preview don't work with Elementor #218
-* Feature: Support for PublishPress Statuses, #86
-* Feature: Auto-link keywords, #123
-* Update: Allow users to customize the expiry message, #92
-* Update: Show Expiration Notice, #189
-* Update: Make a single data point bigger, #210
-* Update: Update the readme file from WordPress.org, #217
-* Update: Add Bundled Translations library, #219
-* Update: Add loco.xml file, #220
-* Update: Increase supported language to 34
-
-The full changelog can be found on [GitHub](https://github.com/publishpress/publishpress-shortlinks/blob/master/CHANGELOG.md).
-
-== Upgrade Notice ==
+The full changelog can be found on [GitHub](https://github.com/publishpress/publishpress-shortlinks/blob/main/CHANGELOG.md).
