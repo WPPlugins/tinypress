@@ -1,10 +1,10 @@
 === PublishPress Shortlinks - The Link Manager for WordPress ===
 Contributors: stevejburge, publishpress, deji98
 Tags: link shortener, shortlinks, redirects, link tracking, custom URLs
-Requires at least: 5.5
-Requires PHP: 7.2.5
+Requires at least: 6.7
 Tested up to: 7.1
-Stable tag: 1.10.0
+Stable tag: 1.10.1
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ PublishPress Shortlinks is the best link manager available for WordPress. With P
 ## PublishPress Shortlinks Pro ##
 
 > <strong>Upgrade to Shortlinks Pro</strong><br />
-> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Shortlinks allows you to control access to editing shortlinks and viewing the click analytics. You can also show a custom message when someone is blocked from accessing a link. And you can import and export links. <a href="https://publishpress.com/shortlinks" title="Shortlinks Pro">Click here to purchase the best WordPress link manager now!</a>
+> This plugin is the free version of the Shortlinks Pro plugin. The Pro version of PublishPress Shortlinks allows you to control access to editing shortlinks and viewing click analytics. You can also create dynamic redirects, schedule Link Health email digests, and customize the message shown when someone is blocked from accessing a link. <a href="https://publishpress.com/shortlinks" title="Shortlinks Pro">Click here to purchase the best WordPress link manager now!</a>
 
 
 ## Key Link Management Features in PublishPress Shortlinks ##
@@ -59,13 +59,13 @@ When you're writing a draft post, do you sometimes need to share it with someone
 
 ## Add password protection to your shortlinks
 
-Edit a shortlink and go to the "Security" tab. You'll be able to create a password for your sharable links. Nobody will be able to access the post via your shortlink unless they know the password.
+Edit a shortlink and go to the "Security" tab. You'll be able to create a password for your shareable links. Nobody will be able to access the post via your shortlink unless they know the password.
 
 [More on passwords for shortlinks](https://publishpress.com/knowledge-base/protect-shortlinks/).
 
 ## Automatically expire your shortlinks on a specific date
 
-Edit a shortlink and go to the "Security" tab. You'll be able to choose an expiration date for your shortlink. Anyone trying to visit your link after the expiration date will see the message, "This link is expired."
+Edit a shortlink and go to the "Scheduling" tab. You'll be able to choose an expiration date for your shortlink. Anyone trying to visit your link after the expiration date will see the message, "This link is expired."
 
 [More on expiry dates for shortlinks](https://publishpress.com/knowledge-base/protect-shortlinks/).
 
@@ -174,7 +174,7 @@ The Link Health screen scans your links and lists the ones whose destination no 
 
 = Can I protect a link with a password, or make it expire? =
 
-Both. Edit a shortlink and open the "Security" tab. You can set a password, an expiry date, or both. After the expiry date a visitor sees a message rather than the content.
+Use the "Security" tab to set a password and the "Scheduling" tab to set an expiry date. After the expiry date a visitor sees a message rather than the content.
 
 = Which redirect should I choose: 301, 302 or 307? =
 
@@ -209,6 +209,41 @@ It's similar to link sharing plugins such as Bitly, Better Links, and URL Shortl
 
 It's similar to affiliate link plugins such as PrettyLinks and Thirsty Affiliates because it enables you to create affiliate URLs for promoting your partners.
 
+== Changelog == 
+
+## [1.10.1] - 16 September, 2026
+
+* Fixed: Preserve legacy shortlink URLs and normalize source prefixes during migration, #407
+* Update: Add Copy Action to the Shortlinks List, #411
+* Update: Add Per-User Favorites for Shortlinks, #412
+
+## [1.10.0] - 08 September, 2026
+
+* Update: Move Activation and Expiration to a separate tab, #377
+* Update: Referrer Domains field, #379
+* Update: Update WP "Requires at least" and "Requires PHP" fields in readme header, #391
+* Update: Update the metabox to be ready for WordPress visual revisions, #393
+* Update: Announce asynchronous admin updates, #387
+* Improve: Improve accessibility of admin form controls, #384
+* Improve: Improve QR code accessibility, #388
+* Improve: Improve accessibility of admin semantics, #390
+* Fixed: Remove extra spaces in settings, #378
+* Fixed: Some settings tab have an issue with the left sidebar menu, #392
+* Security: Harden CSV import upload validation, #397
+* Security: Harden WPDK privileged writes, #398
+
+= [1.9.0] - 04 August, 2026 =
+
+* Fixed: License tab does not reflect proper license status on save, #354
+* Fixed: Metabox design issue in WordPress 7.1, #363
+* Fixed: This plugin can be deleted, #366
+* Update: Consistency between Analytics and Reports screens, #355
+* Update: Scheduled Link Health and email digest, #357
+* Update: Dynamic redirect engine, #358
+* Update: Improve Shortlinks Expiration, #360
+
+The full changelog can be found on [GitHub](https://github.com/publishpress/publishpress-shortlinks/blob/main/CHANGELOG.md).
+
 == Screenshots ==
 
 1. You can get the shortlink for any post via the Posts screen.
@@ -218,7 +253,3 @@ It's similar to affiliate link plugins such as PrettyLinks and Thirsty Affiliate
 5. You can password protect your shortlinks and add expiry dates
 6. The All Logs screen will keep details of everyone accessing your links
 7. Select which post statuses are accessible when visiting a PublishPress shortlink
-
-== Changelog == 
-
-The full changelog can be found on [GitHub](https://github.com/publishpress/publishpress-shortlinks/blob/main/CHANGELOG.md).

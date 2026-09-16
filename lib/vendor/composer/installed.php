@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => 'v1.10.0',
-        'version' => '1.10.0.0',
-        'reference' => '2ba5724248ba43bfd8b51ac56b11f0ee48773725',
+        'pretty_version' => 'v1.10.1',
+        'version' => '1.10.1.0',
+        'reference' => 'a8b1f4db4f570bffacebb2c6fe85c0e1ca95125f',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => 'v1.10.0',
-            'version' => '1.10.0.0',
-            'reference' => '2ba5724248ba43bfd8b51ac56b11f0ee48773725',
+            'pretty_version' => 'v1.10.1',
+            'version' => '1.10.1.0',
+            'reference' => 'a8b1f4db4f570bffacebb2c6fe85c0e1ca95125f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'publishpress/wordpress-reviews' => array(
-            'pretty_version' => '1.2.1',
-            'version' => '1.2.1.0',
-            'reference' => 'f6cff7c2a773c03bbe074a2e8d4180b04e8b8f0d',
+            'pretty_version' => '1.2.2',
+            'version' => '1.2.2.0',
+            'reference' => '0a8cd140cdc17088c1910f8db6a6ba8ccc17482d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../publishpress/wordpress-reviews',
             'aliases' => array(),
